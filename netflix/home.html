@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix - Watch TV Shows Online, Watch Movies Online</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="nav-links">
+            <div class="logo">NETFLIX</div>
+            <a href="#" style="font-weight: bold;">Home</a>
+            <a href="#">TV Shows</a>
+            <a href="#">Movies</a>
+            <a href="#">New & Popular</a>
+            <a href="#">My List</a>
+        </div>
+
+        <div class="nav-links">
+            <div class="search-container">
+                <i class="fas fa-search" style="color: white; padding-left: 5px;"></i>
+                <input type="text" placeholder="Titles, people, genres" class="search-input" id="search-input">
+            </div>
+            <div style="color: white; cursor: pointer;">KIDS</div>
+            <i class="fas fa-bell" style="color: white; cursor: pointer;"></i>
+            <div style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Netflix-avatar.png" alt="Profile"
+                    style="width: 30px; border-radius: 4px;">
+                <i class="fas fa-caret-down" style="color: white;"></i>
+            </div>
+            <button id="logout-btn" class="btn btn-secondary"
+                style="margin-left: 10px; padding: 5px 10px; font-size: 0.8rem;">Sign out</button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <div class="hero" id="hero-bg">
+        <div class="hero-content">
+            <h1 class="hero-title" id="hero-title">Loading...</h1>
+            <p class="hero-desc" id="hero-desc">Please wait while we fetch the latest movies for you...</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary"><i class="fas fa-play"></i> Play</button>
+                <button class="btn btn-secondary"><i class="fas fa-info-circle"></i> More Info</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container" style="margin-top: -100px; position: relative; z-index: 10;">
+
+        <!-- Search Results -->
+        <div id="search-results"></div>
+
+        <!-- Movie Rows -->
+        <div class="row">
+            <h2 class="row-title">Trending Now</h2>
+            <div class="row-posters" id="trending-row">
+                <!-- Posters injected here -->
+            </div>
+        </div>
+
+        <div class="row">
+            <h2 class="row-title">Action Thrillers</h2>
+            <div class="row-posters" id="action-row">
+                <!-- Posters injected here -->
+            </div>
+        </div>
+
+        <div class="row">
+            <h2 class="row-title">Comedy Movies</h2>
+            <div class="row-posters" id="comedy-row">
+                <!-- Posters injected here -->
+            </div>
+        </div>
+
+        <div class="row">
+            <h2 class="row-title">Drama Movies</h2>
+            <div class="row-posters" id="drama-row">
+                <!-- Posters injected here -->
+            </div>
+        </div>
+
+        <div style="height: 50px;"></div> <!-- Spacer -->
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="movie-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modal-content-body" style="width: 100%;">
+                <!-- Dynamic Content -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script>
+        if (!Auth.getCurrentUser()) {
+            window.location.href = 'login.html';
+        }
+    </script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

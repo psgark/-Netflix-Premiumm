@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix Clone - Watch TV Shows Online, Watch Movies Online</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">NETFLIX</div>
+        <a href="login.html" class="btn btn-primary">Sign In</a>
+    </div>
+
+    <div class="auth-page">
+        <div class="landing-content">
+            <h1 class="landing-title">Unlimited movies, TV shows, and more.</h1>
+            <h2 class="landing-subtitle">Watch anywhere. Cancel anytime.</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 20px;">Ready to watch? Enter your email to create or restart your membership.</p>
+            
+            <div class="email-signup">
+                <input type="email" class="email-input" placeholder="Email address" id="landing-email">
+                <button class="email-btn" onclick="goToSignup()">Get Started ></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script>
+        // Use Auth class to check session - if logged in redirect to home
+        Auth.checkSession();
+
+        function goToSignup() {
+            const email = document.getElementById('landing-email').value;
+            if (email) {
+                // Determine if we can pass this email to the signup page via URL query
+                window.location.href = `signup.html?email=${encodeURIComponent(email)}`;
+            } else {
+                window.location.href = 'signup.html';
+            }
+        }
+    </script>
+</body>
+</html>
